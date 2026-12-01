@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Medical Billing Quiz</title>
+<style>
+:root{--bg:#eaf0f7;--card:#fff;--ink:#12233b;--mute:#5a6b82;--line:#d6dfeb;--accent:#0f4c81;--accent2:#e8f0fa;--accent-ink:#fff;--ok:#157a3d;--okbg:#e3f5ea;--bad:#b42318;--badbg:#fdeceb;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1522;--card:#14233a;--ink:#e8eef7;--mute:#9fb0c6;--line:#27405f;--accent:#6aa9ff;--accent2:#1c3250;--accent-ink:#0a1a2e;--ok:#6fdc98;--okbg:#14392a;--bad:#ff9d94;--badbg:#431f1c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1522;--card:#14233a;--ink:#e8eef7;--mute:#9fb0c6;--line:#27405f;--accent:#6aa9ff;--accent2:#1c3250;--accent-ink:#0a1a2e;--ok:#6fdc98;--okbg:#14392a;--bad:#ff9d94;--badbg:#431f1c;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+main{max-width:680px;margin:0 auto;padding:16px 14px 48px}
+.top{display:flex;align-items:center;gap:10px;padding:6px 4px 14px;font-weight:700;color:var(--accent)}
+.top svg{flex:none}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:2.1rem;line-height:1.15;margin:0 0 10px}
+h2{font-family:Georgia,serif;font-size:1.3rem;margin:0 0 6px}
+p{margin:0 0 12px}
+.mute{color:var(--mute);font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 6px 24px rgba(15,50,90,.07)}
+.facts{display:flex;gap:10px;margin:16px 0 20px;flex-wrap:wrap}
+.facts div{flex:1;min-width:90px;background:var(--accent2);border-radius:10px;padding:10px 12px}
+.facts b{display:block;font-size:1.4rem;font-family:Georgia,serif}
+.facts span{font-size:.85rem;color:var(--mute)}
+label{font-weight:600;font-size:.95rem}
+input[type=text]{width:100%;font:inherit;padding:14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:6px 0 16px}
+button{font:inherit;font-weight:600;cursor:pointer;border-radius:10px;border:1.5px solid var(--accent);padding:13px 22px;background:var(--accent);color:var(--accent-ink)}
+button.full{width:100%}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.ghost{background:transparent;color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.segs{display:flex;gap:4px;margin:10px 0 20px}
+.segs i{flex:1;height:7px;border-radius:4px;background:var(--line)}
+.segs i.done{background:var(--accent)}
+.segs i.now{background:var(--accent);opacity:.45}
+.qn{font-weight:700;color:var(--accent)}
+.q{font-family:Georgia,serif;font-size:1.3rem;line-height:1.35;margin:6px 0 18px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font-weight:400;background:var(--card);color:var(--ink);border:1.5px solid var(--line);margin-bottom:10px;padding:13px 14px}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent2);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.opt.sel{border-color:var(--accent);background:var(--accent2)}
+.opt.sel .l{background:var(--accent);color:var(--accent-ink)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.hero{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ring{position:relative;width:130px;height:130px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:Georgia,serif;font-size:2rem;font-weight:700;line-height:1}
+.ring small{display:block;font:600 .8rem system-ui,sans-serif;color:var(--mute);margin-top:4px}
+.stats{display:flex;gap:10px;margin:18px 0}
+.stat{flex:1;border-radius:10px;padding:10px;text-align:center;font-weight:700}
+.stat span{display:block;font-weight:400;font-size:.85rem}
+.stat.ok{background:var(--okbg);color:var(--ok)}
+.stat.bad{background:var(--badbg);color:var(--bad)}
+.tabs{display:flex;gap:8px;margin:6px 0 14px}
+.tabs button{padding:8px 14px;font-size:.9rem}
+.tabs button:not(.on){background:transparent;color:var(--accent)}
+.rv{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.rv.ok{border-color:var(--ok)}
+.rv.bad{border-color:var(--bad)}
+.rv h3{font-family:Georgia,serif;font-size:1.05rem;margin:0 0 10px;font-weight:700}
+.badge{display:inline-block;font:700 .8rem system-ui,sans-serif;padding:3px 9px;border-radius:20px;margin-bottom:8px}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge.bad{background:var(--badbg);color:var(--bad)}
+.a{display:flex;gap:10px;padding:9px 10px;border-radius:8px;margin-top:6px;font-size:.95rem;border:1px solid transparent}
+.a.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.a.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+.a small{display:block;font-weight:700}
+.a.plain{color:var(--mute)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>Medical Billing Practice</div>
+
+<section id="start" class="card">
+  <h1>Medical Billing Quiz</h1>
+  <p class="mute">Basics of insurance, cost sharing, abbreviations, payment posting, software, clearinghouses and rejections.</p>
+  <div class="facts"><div><b>20</b><span>Questions</span></div><div><b>1</b><span>Mark each</span></div><div><b>20</b><span>Total marks</span></div></div>
+  <label for="nm">Your name</label>
+  <input id="nm" type="text" autocomplete="name" placeholder="Enter your full name">
+  <button id="go" class="full" disabled>Start quiz</button>
+</section>
+
+<section id="quiz" class="card" hidden>
+  <div class="row" style="margin-top:0"><span class="qn" id="count"></span><span class="mute">1 mark</span></div>
+  <div class="segs" id="segs"></div>
+  <p class="q" id="qt"></p>
+  <div id="opts"></div>
+  <div class="row"><button class="ghost" id="back">Back</button><button id="next" disabled>Next</button></div>
+</section>
+
+<section id="result" hidden>
+  <div class="card">
+    <p class="mute" id="who" style="margin-bottom:14px"></p>
+    <div class="hero">
+      <div class="ring"><svg width="130" height="130" viewBox="0 0 130 130"><circle cx="65" cy="65" r="56" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="arc" cx="65" cy="65" r="56" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="352" stroke-dashoffset="352"/></svg><div><span><span id="sc"></span><small id="pc"></small></span></div></div>
+      <div style="flex:1;min-width:180px"><h2 id="hd"></h2><p class="mute" id="msg"></p></div>
+    </div>
+    <div class="stats"><div class="stat ok"><b id="nOk"></b><span>Correct</span></div><div class="stat bad"><b id="nBad"></b><span>Wrong</span></div></div>
+    <button class="ghost full" id="again">Try again</button>
+  </div>
+  <h2 style="margin:22px 4px 10px">Answer review</h2>
+  <div class="tabs" id="tabs"><button class="on" data-f="all">All questions</button><button data-f="bad">Wrong only</button></div>
+  <div id="rev"></div>
+</section>
+</main>
+<script>
+const Q=[{"q": "Which type of health plan usually requires the patient to choose a primary care physician and get a referral to see a specialist?", "o": ["PPO with no network", "HMO", "Cash-only plan", "Workers’ compensation"], "a": 1},
+{"q": "Which federal health insurance program mainly covers people aged 65 and older?", "o": ["TRICARE", "Medicaid", "CHIP", "Medicare"], "a": 3},
+{"q": "Medicaid is best described as:", "o": ["Federal insurance for people over 65 only", "Private insurance bought by employers", "A joint federal and state program for people with low income", "Insurance only for military families"], "a": 2},
+{"q": "Coinsurance is:", "o": ["A fixed dollar amount paid at each visit", "The yearly fee to keep the policy active", "The percentage of covered costs the patient pays after meeting the deductible", "The amount the insurer refuses to pay"], "a": 2},
+{"q": "What is an out-of-pocket maximum?", "o": ["The amount the patient pays before insurance starts paying", "The highest monthly premium allowed", "The fee charged for a missed appointment", "The most a patient pays for covered services in a plan year, after which the plan pays 100% of covered in-network costs"], "a": 3},
+{"q": "What is a premium?", "o": ["The amount paid regularly (usually monthly) to keep insurance coverage active", "A fixed amount paid at each visit", "The percentage the patient pays after the deductible", "The amount the insurer allows for a service"], "a": 0},
+{"q": "What does ERA stand for in medical billing?", "o": ["Electronic Remittance Advice", "Emergency Room Authorization", "Eligibility Review Approval", "Encounter Record Archive"], "a": 0},
+{"q": "What does DOS stand for on a claim?", "o": ["Diagnosis Order Sheet", "Documentation of Signature", "Date of Service", "Denial of Settlement"], "a": 2},
+{"q": "What does COB stand for in medical billing?", "o": ["Certificate of Billing", "Coordination of Benefits", "Claim Order Book", "Cost of Business"], "a": 1},
+{"q": "In medical billing, the “allowed amount” is:", "o": ["The amount the provider charges (full fee)", "The amount the patient owes after the deductible", "The amount written off as bad debt", "The maximum amount the insurer agrees to pay for a covered service under its contract"], "a": 3},
+{"q": "A contractual adjustment (write-off) is:", "o": ["The difference between the billed charge and the allowed amount that an in-network provider cannot bill the patient", "A payment made by the patient at the front desk", "A claim sent to the wrong insurer", "A refund issued to the patient"], "a": 0},
+{"q": "What is payment posting?", "o": ["Mailing paper claims to insurers", "Assigning diagnosis codes to a visit", "Scheduling patient appointments", "Recording payments, adjustments and denials from insurers and patients on the patient’s account"], "a": 3},
+{"q": "After the primary insurance has paid, any remaining balance is usually billed to:", "o": ["The patient only", "The primary insurance again", "The same clearinghouse", "The secondary insurance, then the patient for any balance still owed"], "a": 3},
+{"q": "A credit balance on a patient account means:", "o": ["The patient still owes money", "The account has been overpaid, so a refund may be due", "The claim was rejected", "The insurer approved a write-off"], "a": 1},
+{"q": "Practice management (PM) software is mainly used for:", "o": ["Storing doctors’ clinical notes only", "Scheduling, patient registration, charge entry, claims and billing reports", "Performing laboratory tests", "Designing the practice’s website"], "a": 1},
+{"q": "Which system stores a patient’s clinical information, such as medical history, diagnoses and medications?", "o": ["PM software", "A clearinghouse portal", "EHR (Electronic Health Record) software", "An ERA file"], "a": 2},
+{"q": "What is a claims clearinghouse?", "o": ["An intermediary that receives claims from providers, checks them and forwards them to the right payers", "A government office that sets billing rates", "A bank that pays doctors", "A hospital’s records room"], "a": 0},
+{"q": "Why do clearinghouses “scrub” claims?", "o": ["To delete denied claims", "To increase the billed amount", "To collect payment from patients", "To catch formatting and data errors before the claim reaches the payer"], "a": 3},
+{"q": "A claim is rejected because of an invalid member ID. What should the biller do?", "o": ["Write off the full balance", "Bill the patient directly", "Correct the member ID and resubmit the claim", "Wait for the insurer to pay"], "a": 2},
+{"q": "Which is a common reason for a claim rejection?", "o": ["Missing or invalid patient information, such as a wrong date of birth or ID number", "The service was not medically necessary", "The patient reached the out-of-pocket maximum", "The payment was posted twice"], "a": 0}
+];
+const $=id=>document.getElementById(id),L="ABCD";
+let i=0,ans=[],name="",filter="all";
+$("nm").addEventListener("input",e=>{$("go").disabled=!e.target.value.trim()});
+$("go").onclick=()=>{name=$("nm").value.trim();ans=Array(Q.length).fill(null);i=0;show("quiz");draw()};
+function show(id){["start","quiz","result"].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)}
+function draw(){
+  const q=Q[i];
+  $("count").textContent="Question "+(i+1)+" of "+Q.length;
+  $("segs").innerHTML=Q.map((_,k)=>'<i class="'+(k<i?"done":k===i?"now":"")+'"></i>').join("");
+  $("qt").textContent=q.q;
+  $("opts").innerHTML="";
+  q.o.forEach((t,k)=>{
+    const b=document.createElement("button");
+    b.className="opt"+(ans[i]===k?" sel":"");
+    const l=document.createElement("span");l.className="l";l.textContent=L[k];
+    const s=document.createElement("span");s.textContent=t;
+    b.append(l,s);b.onclick=()=>{ans[i]=k;draw()};
+    $("opts").appendChild(b);
+  });
+  $("back").style.visibility=i?"visible":"hidden";
+  $("next").disabled=ans[i]===null;
+  $("next").textContent=i===Q.length-1?"Submit":"Next";
+}
+$("back").onclick=()=>{if(i>0){i--;draw()}};
+$("next").onclick=()=>{if(i<Q.length-1){i++;draw()}else finish()};
+function finish(){
+  let s=0;ans.forEach((a,k)=>{if(a===Q[k].a)s++});
+  const n=Q.length,p=Math.round(s/n*100);
+  $("who").textContent="Result for "+name;
+  $("sc").textContent=s+"/"+n;$("pc").textContent=p+"%";
+  $("nOk").textContent=s;$("nBad").textContent=n-s;
+  $("hd").textContent=p>=80?"Excellent work":p>=50?"Good effort":"Keep practising";
+  $("msg").textContent=p>=80?"You have a strong grip on the basics.":p>=50?"Review the questions you missed below.":"Go through the correct answers below and try again.";
+  filter="all";setTabs();renderRev();show("result");
+  const arc=$("arc");arc.style.transition="none";arc.style.strokeDashoffset=352;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{arc.style.transition="stroke-dashoffset .9s ease";arc.style.strokeDashoffset=352*(1-s/n)}));
+}
+function renderRev(){
+  $("rev").innerHTML="";
+  Q.forEach((q,k)=>{
+    const ok=ans[k]===q.a;
+    if(filter==="bad"&&ok)return;
+    const d=document.createElement("div");d.className="rv "+(ok?"ok":"bad");
+    d.innerHTML='<span class="badge '+(ok?"ok":"bad")+'">'+(ok?"Correct \u00b7 1 mark":"Wrong \u00b7 0 marks")+'</span>';
+    const h=document.createElement("h3");h.textContent=(k+1)+". "+q.q;d.appendChild(h);
+    q.o.forEach((t,j)=>{
+      const r=j===q.a,w=j===ans[k]&&!ok;
+      if(!r&&!w)return;
+      const a=document.createElement("div");a.className="a "+(r?"right":"wrong");
+      const sp=document.createElement("span");
+      const sm=document.createElement("small");sm.textContent=r?(ok?"Your answer (correct)":"Correct answer"):"Your answer (wrong)";
+      sp.append(sm,document.createTextNode(L[j]+". "+t));a.appendChild(sp);d.appendChild(a);
+    });
+    $("rev").appendChild(d);
+  });
+  if(!$("rev").children.length)$("rev").innerHTML='<div class="card">Nothing wrong. Perfect score!</div>';
+}
+function setTabs(){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.f===filter))}
+$("tabs").onclick=e=>{const f=e.target.dataset.f;if(!f)return;filter=f;setTabs();renderRev()};
+$("again").onclick=()=>{$("nm").value="";$("go").disabled=true;show("start")};
+</script>
+</body>
+</html>
